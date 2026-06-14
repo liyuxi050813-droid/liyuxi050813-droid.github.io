@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LI YUXI | e-Portfolio | SDG 12</title>
+    <style>
+        :root {
+            --sdg-amber: #BF8B2E;
+            --sdg-amber-dark: #8B6914;
+            --sdg-amber-light: #F5E6C8;
+            --sdg-amber-glow: #D4A843;
+            --bg-warm: #FFFDF7;
+            --surface: #FFFFFF;
+            --text-primary: #2D2410;
+            --text-secondary: #5C4A2A;
+            --text-muted: #7A6B50;
+            --green-accent: #5C8A4A;
+            --green-accent-light: #E8F0E3;
+            --border: #E8DCC8;
+            --shadow-sm: 0 2px 8px rgba(45, 36, 16, 0.06);
+            --shadow-md: 0 4px 16px rgba(45, 36, 16, 0.10);
+            --shadow-lg: 0 8px 32px rgba(45, 36, 16, 0.13);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+            --nav-height: 64px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-warm);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--sdg-amber);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: var(--surface);
+            border-bottom: 2px solid var(--sdg-amber-light);
+            box-shadow: var(--shadow-sm);
+            height: var(--nav-height);
+        }
+        header .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 100%;
+        }
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--sdg-amber-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            letter-spacing: -0.3px;
+        }
+        .nav-brand span {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            background: var(--sdg-amber);
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 34px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            display: block;
+            padding: 8px 14px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.1px;
+        }
+        nav ul li a:hover,
+        nav ul li a:focus-visible {
+            background: var(--sdg-amber-light);
+            color: var(--sdg-amber-dark);
+            outline: none;
+        }
+        nav ul li a.nav-active {
+            background: var(--sdg-amber);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1001;
+            width: 40px;
+            height: 36px;
+            justify-content: center;
+            align-items: center;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .hamburger-btn:hover {
+            background: var(--sdg-amber-light);
+        }
+        .hamburger-btn .bar {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--sdg-amber-dark);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .hamburger-btn.open .bar:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .hamburger-btn.open .bar:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger-btn.open .bar:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+
+        section {
+            padding: 56px 0 40px;
+            scroll-margin-top: calc(var(--nav-height) + 8px);
+        }
+        section:first-of-type {
+            padding-top: 40px;
+        }
+
+        .section-heading {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-heading .icon-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--sdg-amber);
+            flex-shrink: 0;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        #home {
+            padding-top: 48px;
+            padding-bottom: 20px;
+        }
+        .hero-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: var(--sdg-amber-light);
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .hero-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sdg-amber), var(--sdg-amber-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 6px 20px rgba(191, 139, 46, 0.3);
+        }
+        .hero-info {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+        .hero-info .matric {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--sdg-amber-dark);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .hero-info .programme {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+        .hero-info .instructor {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .hero-info .intro-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+        .sdg-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--sdg-amber);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 14px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 12px rgba(191, 139, 46, 0.3);
+        }
+        .sdg-badge .sdg-num {
+            background: #fff;
+            color: var(--sdg-amber-dark);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+            border-color: var(--sdg-amber-light);
+        }
+        .card-header {
+            padding: 18px 20px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-header .card-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--sdg-amber-dark);
+            background: var(--sdg-amber-light);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+        .card-body {
+            padding: 14px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card-body .desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+        .card-body .reflection-label {
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--sdg-amber-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .card-body .reflection-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            background: var(--bg-warm);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--sdg-amber);
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .video-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #1a1a1a;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .video-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .watch-on-yt {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--sdg-amber-dark);
+            text-decoration: underline;
+            margin-top: 4px;
+            align-self: flex-start;
+        }
+        .watch-on-yt:hover {
+            color: var(--sdg-amber);
+        }
+        .btn-gh {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            background: #24292e;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            align-self: flex-start;
+            letter-spacing: 0.1px;
+            margin-top: 4px;
+        }
+        .btn-gh:hover {
+            background: #1b1f23;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            transform: translateY(-1px);
+        }
+        .btn-gh::before {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'/%3E%3C/svg%3E");
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'/%3E%3C/svg%3E");
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+        }
+
+        .reflection-block {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            line-height: 1.75;
+            color: var(--text-secondary);
+            position: relative;
+        }
+        .reflection-block::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--sdg-amber-light);
+            line-height: 1;
+            pointer-events: none;
+            font-family: Georgia, serif;
+            opacity: 0.6;
+        }
+        .reflection-block p {
+            position: relative;
+            z-index: 1;
+            padding-left: 8px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: default;
+            letter-spacing: 0.1px;
+        }
+        .tag:hover {
+            border-color: var(--sdg-amber);
+            color: var(--sdg-amber-dark);
+            background: var(--sdg-amber-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        .tag.tag-highlight {
+            background: var(--sdg-amber);
+            color: #fff;
+            border-color: var(--sdg-amber);
+            font-weight: 600;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .resource-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 22px 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .resource-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--sdg-amber-light);
+        }
+        .resource-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            letter-spacing: -0.2px;
+        }
+        .resource-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .resource-card ul li {
+            padding: 5px 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-bottom: 1px dotted var(--border);
+        }
+        .resource-card ul li:last-child {
+            border-bottom: none;
+        }
+        .resource-card ul li::before {
+            content: '▸ ';
+            color: var(--sdg-amber);
+            font-weight: 700;
+        }
+        .ai-ack {
+            background: var(--green-accent-light);
+            border-left: 4px solid var(--green-accent);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #3a5a2e;
+            line-height: 1.6;
+        }
+        .ai-ack strong {
+            color: var(--green-accent);
+        }
+
+        footer {
+            background: var(--surface);
+            border-top: 2px solid var(--sdg-amber-light);
+            text-align: center;
+            padding: 24px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+        }
+        footer strong {
+            color: var(--sdg-amber-dark);
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+            .hamburger-btn {
+                display: flex;
+            }
+            nav ul {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: var(--surface);
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 16px 16px;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-120%);
+                opacity: 0;
+                transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+                pointer-events: none;
+                border-bottom: 2px solid var(--sdg-amber-light);
+                z-index: 998;
+            }
+            nav ul.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            nav ul li {
+                width: 100%;
+            }
+            nav ul li a {
+                padding: 12px 16px;
+                border-radius: var(--radius-sm);
+                font-size: 1rem;
+                display: block;
+                width: 100%;
+            }
+            .hero-card {
+                padding: 28px 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-info h1 {
+                font-size: 1.5rem;
+            }
+            .hero-info .intro-text {
+                text-align: center;
+                margin: 0 auto;
+            }
+            .sdg-badge {
+                justify-content: center;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .section-heading {
+                font-size: 1.4rem;
+            }
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 40px 0 28px;
+            }
+        }
+        @media (max-width: 400px) {
+            .hero-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 1.6rem;
+            }
+            .hero-info h1 {
+                font-size: 1.3rem;
+            }
+            .card-header h3 {
+                font-size: 0.95rem;
+            }
+            .tags-container {
+                gap: 6px;
+            }
+            .tag {
+                font-size: 0.75rem;
+                padding: 6px 11px;
+            }
+        }
+
+        @media print {
+            header {
+                position: static;
+            }
+            .hamburger-btn {
+                display: none;
+            }
+            nav ul {
+                display: flex;
+                flex-direction: row;
+            }
+            .card:hover {
+                transform: none;
+            }
+            body {
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
+        <div class="nav-inner">
+            <a href="#home" class="nav-brand" aria-label="LI YUXI e-Portfolio Home">
+                <span>LY</span> e‑Portfolio
+            </a>
+            <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav aria-label="Main navigation">
+                <ul id="navList">
+                    <li><a href="#home" class="nav-active">Home</a></li>
+                    <li><a href="#labs">Labs</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#reflection">Reflection</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="home" aria-labelledby="home-heading">
+            <div class="hero-card">
+                <div class="hero-avatar" aria-hidden="true">LY</div>
+                <div class="hero-info">
+                    <h1 id="home-heading">LI YUXI</h1>
+                    <p class="matric">Matric No: A207387</p>
+                    <p class="programme">Bachelor of Software Engineering</p>
+                    <p class="instructor">Instructor: PT IZWAN</p>
+                    <p class="intro-text">
+                        I am a mobile development student passionate about building practical apps that address sustainability challenges. Through this course, I have learned to design and develop Android applications from static UIs to fully connected, sensor-aware systems.
+                    </p>
+                    <div class="sdg-badge">
+                        <span class="sdg-num">12</span> SDG 12 – Responsible Consumption &amp; Production
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs" aria-labelledby="labs-heading">
+            <h2 class="section-heading" id="labs-heading"><span class="icon-dot"></span> Labs</h2>
+            <p class="section-subtitle">Five hands-on lab assignments progressing from static UI to persistent data storage.</p>
+            <div class="cards-grid">
+                <article class="card" aria-labelledby="lab1-title">
+                    <div class="card-header">
+                        <span class="card-tag">Lab 1</span>
+                        <h3 id="lab1-title">UI Layouts with Jetpack Compose</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="video-wrap">
+                            <iframe data-yt-id="9Kd14KR3cAg" title="Lab 1: UI Layouts with Jetpack Compose video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=9Kd14KR3cAg" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <p class="desc">Fundamentals of Jetpack Compose layouts using <code>Column</code>, <code>Row</code>, and <code>Box</code> composables, with modifiers controlling appearance and spacing to design a static &ldquo;Green Warrior&rdquo; app screen.</p>
+                        <span class="reflection-label">Reflection</span>
+                        <p class="reflection-text">This lab taught me the fundamentals of Jetpack Compose layouts. I learned how to arrange UI elements using Column, Row, and Box, and how modifiers control appearance and spacing. Designing a static &ldquo;Green Warrior&rdquo; app gave me a first sense of how a simple screen can convey a sustainability theme.</p>
+                    </div>
+                </article>
+                <article class="card" aria-labelledby="lab2-title">
+                    <div class="card-header">
+                        <span class="card-tag">Lab 2</span>
+                        <h3 id="lab2-title">Interaction &amp; State Management</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="video-wrap">
+                            <iframe data-yt-id="NAs3sXmjmy8" title="Lab 2: Interaction &amp; State Management video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=NAs3sXmjmy8" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <p class="desc">Introduced state management with interactive components such as <code>TextField</code> and <code>Button</code>, exploring how recomposition drives UI updates.</p>
+                        <span class="reflection-label">Reflection</span>
+                        <p class="reflection-text">I introduced state management and interactive components such as TextField and Button. The main challenge was understanding recomposition – every state change triggers a UI update, and learning to use <code>remember</code> and <code>mutableStateOf</code> was key to building responsive interfaces.</p>
+                    </div>
+                </article>
+                <article class="card" aria-labelledby="lab3-title">
+                    <div class="card-header">
+                        <span class="card-tag">Lab 3</span>
+                        <h3 id="lab3-title">Material Design 3 Theming</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="video-wrap">
+                            <iframe data-yt-id="XWGn7t0Ocyw" title="Lab 3: Material Design 3 Theming video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=XWGn7t0Ocyw" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <p class="desc">Applied Material 3 theming, colour schemes, typography, and <code>Card</code> composables to create a polished, eco-friendly app identity.</p>
+                        <span class="reflection-label">Reflection</span>
+                        <p class="reflection-text">I applied Material 3 theming, color schemes, typography, and Card composables to create a polished look. This lab showed me how consistent design improves user experience, and I customized the theme to match the eco-friendly identity of my app.</p>
+                    </div>
+                </article>
+                <article class="card" aria-labelledby="lab4-title">
+                    <div class="card-header">
+                        <span class="card-tag">Lab 4</span>
+                        <h3 id="lab4-title">Multi-Screen Navigation</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="video-wrap">
+                            <iframe data-yt-id="z7-GcEnrHoA" title="Lab 4: Multi-Screen Navigation video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=z7-GcEnrHoA" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <p class="desc">Transformed a single-screen app into a multi-screen experience using <code>NavController</code> and a bottom navigation bar with shared <code>ViewModel</code> data passing.</p>
+                        <span class="reflection-label">Reflection</span>
+                        <p class="reflection-text">I transformed the single-screen app into a multi-screen experience using NavController and a bottom navigation bar. Managing multiple routes and passing data with a shared ViewModel helped me understand the navigation architecture in real-world apps.</p>
+                    </div>
+                </article>
+                <article class="card" aria-labelledby="lab5-title">
+                    <div class="card-header">
+                        <span class="card-tag">Lab 5</span>
+                        <h3 id="lab5-title">Room Database Persistence</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="video-wrap">
+                            <iframe data-yt-id="QMKiqCxGu0o" title="Lab 5: Room Database Persistence video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=QMKiqCxGu0o" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <p class="desc">Integrated Room Database with entities, DAOs, a database singleton, and a repository pattern to achieve persistent offline data storage.</p>
+                        <span class="reflection-label">Reflection</span>
+                        <p class="reflection-text">Integrating Room Database was a turning point – my app could finally store data persistently. I created entities, DAOs, a database singleton, and a repository. Watching the Database Inspector confirm that data survived app restarts gave me a solid grasp of offline persistence.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-heading">
+            <h2 class="section-heading" id="projects-heading"><span class="icon-dot"></span> Projects</h2>
+            <p class="section-subtitle">Two milestone projects building on lab foundations to create a feature-rich sustainability app.</p>
+            <div class="cards-grid">
+                <article class="card" aria-labelledby="proj1-title">
+                    <div class="card-header">
+                        <span class="card-tag">Project 1 &middot; Lab 4 + Working Features</span>
+                        <h3 id="proj1-title">GreenWarrior – Core Feature Set</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="desc"><strong>Problem Statement:</strong> Individuals lack a simple way to track their daily carbon-saving actions. GreenWarrior allows users to complete eco-friendly tasks and monitor their total reduced CO₂ in real time, promoting consistent sustainable behaviour.</p>
+                        <div class="video-wrap">
+                            <iframe data-yt-id="vV065_D0hwo" title="Project 1: GreenWarrior Core Feature Set video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=vV065_D0hwo" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <span class="reflection-label">Lessons Learned</span>
+                        <p class="reflection-text">I learned to combine navigation, ViewModel, and state flows to build a multi-screen app. Handling user input and displaying dynamic progress required careful state management, and I gained confidence in structuring an Android project with clear separation of concerns.</p>
+                        <a href="https://github.com/liyuxi050813-droid/GreenWarrior-SDG12" class="btn-gh" target="_blank" rel="noopener noreferrer" aria-label="View GreenWarrior project on GitHub">View on GitHub</a>
+                    </div>
+                </article>
+                <article class="card" aria-labelledby="proj2-title">
+                    <div class="card-header">
+                        <span class="card-tag">Project 2 &middot; Lab 5 + API + Sensors + Cloud</span>
+                        <h3 id="proj2-title">GreenWarrior – Connected &amp; Sensor-Aware</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="desc"><strong>Problem Statement:</strong> Offline tracking alone is not enough; users need community motivation and real-world data integration. This version adds live weather data, step counting, and a shared community board so users can see each other&rsquo;s contributions and stay engaged.</p>
+                        <div class="video-wrap">
+                            <iframe data-yt-id="dolVQaXKcuk" title="Project 2: GreenWarrior Connected &amp; Sensor-Aware video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a class="watch-on-yt" href="https://www.youtube.com/watch?v=dolVQaXKcuk" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        <span class="reflection-label">Lessons Learned</span>
+                        <p class="reflection-text">I discovered how to integrate hardware sensors and cloud services into a single app. Working with Retrofit, Firebase Firestore, and the step counter sensor deepened my understanding of asynchronous data handling and the importance of clean architecture (MVVM + Repository). Debugging sensor listeners and Firestore queries taught me patience and systematic troubleshooting.</p>
+                        <a href="https://github.com/liyuxi050813-droid/GreenWarrior-SDG12" class="btn-gh" target="_blank" rel="noopener noreferrer" aria-label="View GreenWarrior connected project on GitHub">View on GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="reflection" aria-labelledby="reflection-heading">
+            <h2 class="section-heading" id="reflection-heading"><span class="icon-dot"></span> Reflection &amp; Learning Journey</h2>
+            <p class="section-subtitle">My growth from Lab 1 to a fully connected Android application.</p>
+            <div class="reflection-block">
+                <p>From Lab 1&rsquo;s static UI to Project 2&rsquo;s fully connected application, my growth as a developer has been enormous. I started with basic composables and gradually incorporated state management, navigation, persistent storage, external APIs, and device sensors. The biggest challenge was integrating Firebase and Room simultaneously without data inconsistencies, but it taught me how to design scalable data flows. This journey not only improved my technical skills but also reinforced my belief in technology&rsquo;s role in driving sustainable living. I now feel confident building feature-rich Android apps from scratch.</p>
+            </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-heading">
+            <h2 class="section-heading" id="skills-heading"><span class="icon-dot"></span> Skills &amp; Tech Stack</h2>
+            <p class="section-subtitle">Technologies, patterns, and tools used throughout this course.</p>
+            <div class="tags-container">
+                <span class="tag tag-highlight">Kotlin</span>
+                <span class="tag">Jetpack Compose</span>
+                <span class="tag">Android Navigation</span>
+                <span class="tag">ViewModel</span>
+                <span class="tag">StateFlow</span>
+                <span class="tag">Room Database</span>
+                <span class="tag">Repository Pattern</span>
+                <span class="tag">Retrofit</span>
+                <span class="tag">REST APIs (Open-Meteo)</span>
+                <span class="tag">Firebase Firestore</span>
+                <span class="tag">FusedLocationProviderClient (GPS)</span>
+                <span class="tag">Step Counter Sensor</span>
+                <span class="tag">Material 3</span>
+                <span class="tag">Chart Visualization</span>
+                <span class="tag">Git/GitHub</span>
+                <span class="tag tag-highlight">MVVM Architecture</span>
+            </div>
+        </section>
+
+        <section id="resources" aria-labelledby="resources-heading">
+            <h2 class="section-heading" id="resources-heading"><span class="icon-dot"></span> Resources</h2>
+            <p class="section-subtitle">APIs, libraries, and acknowledgements that supported this work.</p>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>APIs Used</h4>
+                    <ul>
+                        <li>Open-Meteo Weather API</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <h4>Libraries &amp; Frameworks</h4>
+                    <ul>
+                        <li>Jetpack Compose</li>
+                        <li>Android Navigation Compose</li>
+                        <li>ViewModel Compose</li>
+                        <li>Room Database</li>
+                        <li>Retrofit 2</li>
+                        <li>Gson Converter</li>
+                        <li>Firebase Firestore</li>
+                        <li>Fused Location Provider (GPS)</li>
+                        <li>Step Counter Sensor (TYPE_STEP_COUNTER)</li>
+                        <li>Material 3</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <h4>AI Assistance Acknowledgement</h4>
+                    <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;">AI tools were used for scaffolding code (Room entities, Retrofit interfaces) and debugging assistance. All AI-generated code was reviewed, understood, and adapted to fit the project&rsquo;s architecture and requirements.</p>
+                </div>
+            </div>
+            <div class="ai-ack">
+                <strong>AI Assistance Acknowledgement:</strong> AI tools were used for scaffolding code (Room entities, Retrofit interfaces) and debugging assistance. All AI-generated code was reviewed, understood, and adapted to fit the project&rsquo;s architecture and requirements.
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; <strong>LI YUXI</strong> &middot; Matric No: <strong>A207387</strong> &middot; <strong>2026</strong> &middot; Bachelor of Software Engineering &middot; SDG 12 e‑Portfolio</p>
+    </footer>
+
+    <script>
+        (function() {
+            // --- Fix YouTube embeds with origin parameter ---
+            const iframes = document.querySelectorAll('iframe[data-yt-id]');
+            const origin = window.location.origin;
+            iframes.forEach(function(iframe) {
+                const videoId = iframe.getAttribute('data-yt-id');
+                if (videoId) {
+                    iframe.src = 'https://www.youtube.com/embed/' + videoId + '?origin=' + encodeURIComponent(origin);
+                }
+            });
+
+            // --- Mobile navigation ---
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navList = document.getElementById('navList');
+            const navLinks = navList.querySelectorAll('a');
+            const allSections = document.querySelectorAll('section[id]');
+
+            function toggleMenu() {
+                const isOpen = navList.classList.toggle('open');
+                hamburgerBtn.classList.toggle('open');
+                hamburgerBtn.setAttribute('aria-expanded', isOpen);
+            }
+            hamburgerBtn.addEventListener('click', toggleMenu);
+
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    if (navList.classList.contains('open')) {
+                        toggleMenu();
+                    }
+                    updateActiveNav(link.getAttribute('href'));
+                });
+            });
+
+            function updateActiveNav(currentHash) {
+                navLinks.forEach(function(link) {
+                    link.classList.remove('nav-active');
+                    if (link.getAttribute('href') === currentHash) {
+                        link.classList.add('nav-active');
+                    }
+                });
+            }
+
+            function onScroll() {
+                let currentId = '';
+                allSections.forEach(function(section) {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.scrollY >= sectionTop) {
+                        currentId = '#' + section.getAttribute('id');
+                    }
+                });
+                if (currentId) {
+                    updateActiveNav(currentId);
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navList.classList.contains('open')) {
+                    toggleMenu();
+                    hamburgerBtn.focus();
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (
+                    navList.classList.contains('open') &&
+                    !navList.contains(e.target) &&
+                    !hamburgerBtn.contains(e.target)
+                ) {
+                    toggleMenu();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
